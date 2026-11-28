@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "saascity-pre-commit-hooks"
+version = "1.0.0"
+description = "Zero-dependency pre-commit hooks for validating robots.txt AI-crawler rules and sitemap.xml syntax before shipping."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+keywords = ["pre-commit", "seo", "robots-txt", "sitemap", "saas"]
+urls = {Homepage = "https://saascity.io", Repository = "https://github.com/nyyhao/saascity-pre-commit-hooks"}
+
+[project.scripts]
+check-robots-txt = "saascity_hooks.check_launch_seo:main_robots"
+check-sitemap-xml = "saascity_hooks.check_launch_seo:main_sitemap"
+
+[tool.setuptools.packages.find]
+include = ["saascity_hooks*"]

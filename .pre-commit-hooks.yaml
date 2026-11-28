@@ -1,0 +1,15 @@
+- id: check-robots-txt
+  name: Check robots.txt launch & AI-crawler rules
+  description: Validates robots.txt syntax, prevents accidental global Disallow:/ staging leaks, and verifies Sitemap URLs and AI-crawler directives.
+  entry: check-robots-txt
+  language: python
+  files: (^|/)robots\.txt$
+  types: [text]
+
+- id: check-sitemap-xml
+  name: Check sitemap.xml syntax and URLs
+  description: Validates sitemap.xml well-formedness, protocol root element, HTTPS URLs, duplicates, and 50,000-URL limit.
+  entry: check-sitemap-xml
+  language: python
+  files: (^|/)sitemap.*\.xml$
+  types: [xml]
